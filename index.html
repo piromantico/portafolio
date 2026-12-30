@@ -35,8 +35,6 @@ nav .marca svg{width:13px;height:28px;fill:var(--paper);}
 .izq{left:3vw;}.der{right:3vw;text-align:right;}
 
 #proyectos{position:relative;padding:12vh 0;}
-#fondo{position:fixed;inset:0;z-index:-1;background:center/cover;filter:grayscale(1) brightness(.35);opacity:0;transition:opacity .25s;}
-#fondo.ver{opacity:1;}
 summary{list-style:none;cursor:pointer;text-align:center;padding:1.2vh 3vw;}
 summary::-webkit-details-marker{display:none;}
 summary h3{text-transform:uppercase;font-size:clamp(30px,8vw,130px);line-height:.95;letter-spacing:-.03em;transform:skewY(var(--v,0deg));transition:transform .2s,filter .25s,opacity .25s,letter-spacing .25s;}
@@ -58,8 +56,8 @@ body::after{content:"";position:fixed;inset:-100px;z-index:9;pointer-events:none
 @media (prefers-reduced-motion:reduce){body::after{animation:none;}}
 
 /* ---------- SOBRE MÍ ---------- */
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:6vw;padding:0 4vw 10vh;}
-.about video{width:100%;aspect-ratio:3/4;object-fit:cover;clip-path:polygon(0 18%,100% 0,100% 82%,0 100%);}
+.about{display:grid;grid-template-columns:220px minmax(0,68ch);justify-content:center;align-items:start;gap:56px;padding:0 4vw 10vh;}
+.about video{width:220px;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--paper);}
 .about p{margin-bottom:18px;}
 dt{font-weight:700;color:var(--red);margin-top:16px;}
 
@@ -70,6 +68,7 @@ footer div{display:flex;flex-wrap:wrap;gap:30px;margin:30px 0;}
 
 @media (max-width:760px){
   summary,.about{grid-template-columns:1fr;}
+  .about video{justify-self:center;}
   .manifiesto p:not(.frase){margin-left:0;}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
@@ -80,7 +79,7 @@ footer div{display:flex;flex-wrap:wrap;gap:30px;margin:30px 0;}
 #entrada .capa{position:absolute;inset:0;}
 #entrada b{position:absolute;left:2vw;bottom:-.14em;font:400 clamp(48px,15.5vw,300px)/1 'Archivo Black',sans-serif;letter-spacing:-.05em;color:var(--paper);}
 #entrada button{position:absolute;min-height:44px;background:none;border:0;color:var(--paper);font:700 13px 'Space Mono',monospace;cursor:pointer;}
-#prender{left:50%;bottom:5vh;translate:-50% 0;padding:0 24px;background:#000!important;white-space:nowrap;}
+#prender{left:50%;top:50%;translate:-50% -50%;padding:14px 24px;white-space:nowrap;letter-spacing:.14em;text-shadow:0 0 6px #000,0 0 14px #000;}
 #saltar{right:3vw;top:12px;}
 </style>
 </head>
@@ -93,7 +92,6 @@ footer div{display:flex;flex-wrap:wrap;gap:30px;margin:30px 0;}
 
 <header class="grito" id="grito">
   <div class="pantalla">
-    <video src="assets/img/perfil.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
     <h1 aria-label="No buscamos pertenecer a una forma">
       <span class="linea" style="--d:-1"><span>no</span><span>buscamos</span></span>
       <span class="linea" style="--d:1"><span>pertenecer</span></span>
@@ -107,12 +105,11 @@ footer div{display:flex;flex-wrap:wrap;gap:30px;margin:30px 0;}
 
 <main>
   <section id="proyectos">
-    <div id="fondo" aria-hidden="true"></div>
-    <div id="lista"></div>
+        <div id="lista"></div>
   </section>
 
   <section id="info">
-    <h2>manifiesto</h2>
+    <h2 style="text-align:center">manifiesto</h2>
     <div class="about">
       <video src="assets/img/perfil.mp4" autoplay muted loop playsinline aria-label="Video de Alejandro"></video>
       <div>
@@ -194,16 +191,6 @@ function moverse(){
 }
 addEventListener('scroll', moverse, {passive:true});
 moverse();
-
-/* al apuntar un proyecto, su primera imagen toma toda la pantalla */
-const fondo = document.getElementById('fondo');
-lista.querySelectorAll('summary').forEach((s, i) => {
-  const img = (projects[i].media || []).find(f => !f.endsWith('.mp4'));
-  const ver = () => { if(img){ fondo.style.backgroundImage = `url("assets/img/${img}")`; fondo.classList.add('ver'); } };
-  const ocultar = () => fondo.classList.remove('ver');
-  s.addEventListener('mouseenter', ver); s.addEventListener('focus', ver);
-  s.addEventListener('mouseleave', ocultar); s.addEventListener('blur', ocultar);
-});
 </script>
 <script>
 /* ---------- entrada: al mantener presionado, la grieta del logo se abre y deja ver la web ---------- */
@@ -245,8 +232,8 @@ lista.querySelectorAll('summary').forEach((s, i) => {
     x.fillRect(0, 0, w, h);
 
     /* cada forma sigue el borde interior del logo y se extiende hasta los bordes de la pantalla */
-    x.setTransform(u, 0, 0, u, w/2 - 1010*u, h/2 - 900*u);
-    const L = 1010 - w/u, R = 1010 + w/u, T = 900 - h/u, B = 900 + h/u;
+    x.setTransform(u, 0, 0, u, w/2 - 990*u, h/2 - 900*u);
+    const L = 990 - w/u, R = 990 + w/u, T = 900 - h/u, B = 900 + h/u;
     /* cada forma se dibuja siguiendo sus puntos */
     const temblor = 0;                                  // bordes rectos, como en el logo
     const forma = (puntos, lado) => {
